@@ -1,572 +1,16 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AgroSmart - Intelligent Farming Advisor">
-<title>AgroSmart | Intelligent Farming Advisor</title>
-
-<style>
-:root {
-    --green: #247a43;
-    --dark: #164b2c;
-    --light: #edf7ee;
-    --white: #fff;
-    --text: #26352a;
-    --orange: #f4a340;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: #f5f8f4;
-    color: var(--text);
-}
-
-header {
-    background: var(--dark);
-    color: white;
-    padding: 17px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-}
-
-.logo span { color: #a4e5ae; }
-
-nav {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover { color: #a4e5ae; }
-
-.language {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.language select {
-    padding: 9px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.hero {
-    background: linear-gradient(120deg, #164b2c, #4b9e5e);
-    color: white;
-    text-align: center;
-    padding: 75px 7%;
-}
-
-.hero h1 {
-    font-size: 40px;
-    margin-bottom: 16px;
-}
-
-.hero p {
-    max-width: 700px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-button {
-    cursor: pointer;
-}
-
-.hero button {
-    margin-top: 25px;
-    padding: 13px 25px;
-    background: var(--orange);
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-}
-
-.container {
-    max-width: 1150px;
-    margin: auto;
-    padding: 45px 20px;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.section-title h2 {
-    color: var(--dark);
-    margin-bottom: 10px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.07);
-}
-
-.card h3 {
-    color: var(--green);
-    margin: 12px 0;
-}
-
-.card p {
-    line-height: 1.7;
-    color: #56645a;
-}
-
-.icon { font-size: 36px; }
-
-.form-section {
-    max-width: 720px;
-    margin: auto;
-    padding: 30px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.07);
-}
-
-.form-section h2 {
-    color: var(--dark);
-    margin-bottom: 12px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-top: 22px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label { font-weight: bold; }
-
-.form-group input,
-.form-group select {
-    padding: 12px;
-    border: 1px solid #ccd8cd;
-    border-radius: 7px;
-    width: 100%;
-}
-
-.action-btn {
-    background: var(--green);
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 7px;
-    margin-top: 20px;
-    font-size: 15px;
-}
-
-.action-btn:hover { background: var(--dark); }
-
-.result {
-    display: none;
-    background: var(--light);
-    border-left: 5px solid var(--green);
-    padding: 20px;
-    border-radius: 7px;
-    margin-top: 25px;
-    line-height: 1.8;
-}
-
-.result h3 {
-    color: var(--dark);
-    margin-bottom: 10px;
-}
-
-.info-section {
-    background: var(--light);
-}
-
-footer {
-    background: var(--dark);
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-    line-height: 1.9;
-}
-
-footer h3 { margin-bottom: 8px; }
-
-#google_translate_element {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-}
-
-.goog-te-banner-frame {
-    display: none !important;
-}
-
-body {
-    top: 0 !important;
-}
-
-.goog-logo-link,
-.goog-te-gadget span {
-    display: none !important;
-}
-
-@media(max-width: 700px) {
-    header { justify-content: center; }
-    nav { justify-content: center; }
-    .hero h1 { font-size: 29px; }
-    .form-grid { grid-template-columns: 1fr; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">🌱 Agro<span>Smart</span></div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#soil">Soil Analysis</a>
-        <a href="#organic">Organic Farming</a>
-        <a href="#pest">Pest Management</a>
-        <a href="#recommendations">Recommendations</a>
-    </nav>
-
-    <div class="language">
-        🌐
-        <select id="languageSelect" onchange="changeLanguage(this.value)">
-            <option value="en">English</option>
-            <option value="kn">ಕನ್ನಡ (Kannada)</option>
-            <option value="hi">हिन्दी (Hindi)</option>
-            <option value="te">తెలుగు (Telugu)</option>
-            <option value="ta">தமிழ் (Tamil)</option>
-            <option value="ml">മലയാളം (Malayalam)</option>
-            <option value="mr">मराठी (Marathi)</option>
-        </select>
-    </div>
-</header>
-
-<div id="google_translate_element"></div>
-
-<section class="hero" id="home">
-    <h1>Welcome to AgroSmart 🌾</h1>
-    <p>
-        Your Intelligent Farming Advisor.
-        Make smarter agricultural decisions with soil analysis,
-        crop recommendations, organic farming and pest management.
-    </p>
-
-    <button onclick="document.getElementById('soil').scrollIntoView({behavior:'smooth'})">
-        Explore Soil Analysis
-    </button>
-</section>
-
-<section class="container" id="dashboard">
-
-    <div class="section-title">
-        <h2>AgroSmart Dashboard</h2>
-        <p>Your smart companion for better farming decisions.</p>
-    </div>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🌱</div>
-            <h3>Soil Analysis</h3>
-            <p>Understand soil health through pH and NPK nutrient values.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🌾</div>
-            <h3>Crop Recommendations</h3>
-            <p>Explore suitable crops based on soil and farming conditions.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🍃</div>
-            <h3>Organic Farming</h3>
-            <p>Learn sustainable farming techniques and natural soil improvement.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🐛</div>
-            <h3>Pest Management</h3>
-            <p>Discover responsible pest prevention and management methods.</p>
-        </div>
-
-    </div>
-</section>
-
-<section class="container" id="soil">
-
-    <div class="form-section">
-
-        <h2>🌍 Soil Health Analysis</h2>
-
-        <p>Enter your soil nutrient values to get an illustrative assessment.</p>
-
-        <form id="soilForm">
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label for="ph">Soil pH</label>
-                    <input type="number" id="ph" min="0" max="14"
-                    step="0.1" placeholder="Example: 6.5" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="nitrogen">Nitrogen (N)</label>
-                    <input type="number" id="nitrogen" min="0"
-                    placeholder="Enter nitrogen value" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phosphorus">Phosphorus (P)</label>
-                    <input type="number" id="phosphorus" min="0"
-                    placeholder="Enter phosphorus value" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="potassium">Potassium (K)</label>
-                    <input type="number" id="potassium" min="0"
-                    placeholder="Enter potassium value" required>
-                </div>
-
-            </div>
-
-            <button type="submit" class="action-btn">
-                Analyze Soil
-            </button>
-
-        </form>
-
-        <div class="result" id="soilResult" aria-live="polite"></div>
-
-    </div>
-</section>
-
-<section class="info-section" id="organic">
-
-    <div class="container">
-
-        <div class="section-title">
-            <h2>🍃 Organic Farming Solutions</h2>
-            <p>Improve soil health through sustainable agricultural practices.</p>
-        </div>
-
-        <div class="cards">
-
-            <div class="card">
-                <div class="icon">🌿</div>
-                <h3>Composting</h3>
-                <p>Convert biodegradable farm waste into nutrient-rich compost.</p>
-            </div>
-
-            <div class="card">
-                <div class="icon">🐄</div>
-                <h3>Farmyard Manure</h3>
-                <p>Use properly decomposed manure to improve soil structure.</p>
-            </div>
-
-            <div class="card">
-                <div class="icon">🌱</div>
-                <h3>Crop Rotation</h3>
-                <p>Rotate crops to support soil fertility and reduce pest pressure.</p>
-            </div>
-
-            <div class="card">
-                <div class="icon">🍂</div>
-                <h3>Mulching</h3>
-                <p>Protect soil moisture and reduce weed growth using organic mulch.</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<section class="container" id="pest">
-
-    <div class="section-title">
-        <h2>🐛 Pest Management</h2>
-        <p>Protect crops using integrated pest management.</p>
-    </div>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🔍</div>
-            <h3>Regular Monitoring</h3>
-            <p>Inspect leaves, stems and crops to identify pest symptoms early.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🪤</div>
-            <h3>Pest Monitoring Traps</h3>
-            <p>Use suitable traps to monitor pest activity.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🐞</div>
-            <h3>Biological Control</h3>
-            <p>Encourage beneficial insects and approved biological control methods.</p>
-        </div>
-
-    </div>
-</section>
-
-<section class="container" id="recommendations">
-
-    <div class="section-title">
-        <h2>🌾 Smart Farming Recommendations</h2>
-        <p>Simple practices for healthier and sustainable farming.</p>
-    </div>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>💧 Water Management</h3>
-            <p>Use efficient irrigation methods and monitor soil moisture.</p>
-        </div>
-
-        <div class="card">
-            <h3>☀️ Weather Awareness</h3>
-            <p>Check local weather forecasts before irrigation and field operations.</p>
-        </div>
-
-        <div class="card">
-            <h3>🧪 Soil Testing</h3>
-            <p>Conduct regular laboratory soil tests for accurate nutrient management.</p>
-        </div>
-
-    </div>
-</section>
-
-<footer>
-    <h3>🌱 AgroSmart</h3>
-    <p>Intelligent Farming Advisor</p>
-    <p>Empowering Farmers Through Smart Agricultural Solutions</p>
-    <p>© 2026 AgroSmart. All Rights Reserved.</p>
-</footer>
-
-<script>
-
-// ==========================================
-// SOIL ANALYSIS
-// ==========================================
-
-document.getElementById("soilForm").addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const ph = Number(document.getElementById("ph").value);
-    const n = Number(document.getElementById("nitrogen").value);
-    const p = Number(document.getElementById("phosphorus").value);
-    const k = Number(document.getElementById("potassium").value);
-
-    if (
-        !Number.isFinite(ph) ||
-        !Number.isFinite(n) ||
-        !Number.isFinite(p) ||
-        !Number.isFinite(k) ||
-        ph < 0 || ph > 14 ||
-        n < 0 || p < 0 || k < 0
-    ) {
-        alert("Please enter valid soil values.");
-        return;
-    }
-
-    let phStatus;
-
-    if (ph < 5.5) {
-        phStatus = "Acidic soil. Consider laboratory testing.";
-    } else if (ph <= 7.5) {
-        phStatus = "Generally suitable pH range for many crops.";
-    } else {
-        phStatus = "Alkaline soil. Check nutrient availability.";
-    }
-
-    function nutrientStatus(value) {
-        if (value < 25) return "Low";
-        if (value < 60) return "Moderate";
-        return "High";
-    }
-
-    const result = document.getElementById("soilResult");
-
-    result.innerHTML = `
-        <h3>🌱 Soil Analysis Report</h3>
-        <p><strong>Soil pH:</strong> ${ph}</p>
-        <p><strong>pH Assessment:</strong> ${phStatus}</p>
-        <p><strong>Nitrogen:</strong> ${n} - ${nutrientStatus(n)}</p>
-        <p><strong>Phosphorus:</strong> ${p} - ${nutrientStatus(p)}</p>
-        <p><strong>Potassium:</strong> ${k} - ${nutrientStatus(k)}</p>
-        <hr>
-        <h3>Recommendations</h3>
-        <p>• Conduct laboratory soil testing for accurate nutrient interpretation.</p>
-        <p>• Use compost and organic matter where appropriate.</p>
-        <p>• Select crops according to soil and climate conditions.</p>
-        <p>• Consult agricultural experts before applying fertilizers.</p>
-        <p><strong>Note:</strong> Nutrient categories are illustrative only.
-        Actual interpretation depends on laboratory units and test methods.</p>
-    `;
-
-    result.style.display = "block";
-
-});
-
-// ==========================================
-// FULL WEBSITE LANGUAGE TRANSLATION
-// ==========================================
+/* =====================================
+   AGROSMART FULL WEBSITE TRANSLATION
+   ===================================== */
 
 let agrosmartTranslateLoaded = false;
 
 function googleTranslateElementInit() {
 
     new google.translate.TranslateElement({
-
         pageLanguage: 'en',
-
         includedLanguages: 'en,kn,hi,te,ta,ml,mr',
-
         autoDisplay: false
-
     }, 'google_translate_element');
 
     agrosmartTranslateLoaded = true;
@@ -576,7 +20,9 @@ function googleTranslateElementInit() {
 
     const selector = document.getElementById('languageSelect');
 
-    selector.value = savedLanguage;
+    if (selector) {
+        selector.value = savedLanguage;
+    }
 
     if (savedLanguage !== 'en') {
         setTimeout(() => changeLanguage(savedLanguage), 1500);
@@ -595,33 +41,36 @@ function changeLanguage(language) {
 
     if (!agrosmartTranslateLoaded) return;
 
-    function applyTranslation() {
+    const applyTranslation = () => {
 
-        const translateDropdown =
+        const translateSelect =
             document.querySelector('.goog-te-combo');
 
-        if (translateDropdown) {
+        if (translateSelect) {
 
-            translateDropdown.value = language;
+            translateSelect.value = language;
 
-            translateDropdown.dispatchEvent(
+            translateSelect.dispatchEvent(
                 new Event('change', { bubbles: true })
             );
 
         } else {
-
             setTimeout(applyTranslation, 500);
-
         }
-    }
+    };
 
     applyTranslation();
 }
 
-// Load Google Translate script
-(function loadGoogleTranslate() {
+// Load Google Translate
+(function loadAgroSmartTranslator() {
 
     if (document.getElementById('agrosmart-google-script')) return;
+
+    const container = document.createElement('div');
+    container.id = 'google_translate_element';
+    container.style.display = 'none';
+    document.body.appendChild(container);
 
     const script = document.createElement('script');
 
@@ -634,9 +83,14 @@ function changeLanguage(language) {
 
     document.head.appendChild(script);
 
+<select id="languageSelect" onchange="changeLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+    <option value="hi">हिन्दी (Hindi)</option>
+    <option value="te">తెలుగు (Telugu)</option>
+    <option value="ta">தமிழ் (Tamil)</option>
+    <option value="ml">മലയാളം (Malayalam)</option>
+    <option value="mr">मराठी (Marathi)</option>
+</select>
+
 })();
-
-</script>
-
-</body>
-</html>
